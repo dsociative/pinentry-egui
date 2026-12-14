@@ -102,7 +102,7 @@ Notes:
   the plugin for every dialog, but the first dialog's accept thread never
   releases the port, so later binds fail with `AddrInUse` (eframe only
   logs a warning) while the stale listener keeps answering for a dead
-  context — an `egui_inspection` 0.36 limitation. Later dialogs still work
+  context — an `egui_inspection` 0.38 limitation. Later dialogs still work
   for the user, and gpg-agent launches one pinentry process per prompt, so
   in practice every prompt is inspectable.
 

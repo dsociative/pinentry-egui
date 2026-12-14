@@ -1,6 +1,6 @@
 [package]
 name = "pinentry-egui"
-version = "0.2.1"
+version = "0.3.0"
 edition = "2021"
 authors = ["dsociative"]
 description = "Native Wayland pinentry for GPG using egui"
@@ -12,7 +12,7 @@ readme = "README.md"
 exclude = ["CLAUDE.md"]
 
 [dependencies]
-eframe = { version = "0.36", default-features = false, features = ["default_fonts", "glow", "wayland", "x11"] }
+eframe = { version = "0.38", default-features = false, features = ["clipboard", "default_fonts", "glow", "wayland", "x11"] }
 secrecy = "0.10"
 zeroize = "1"
 
@@ -24,8 +24,7 @@ zeroize = "1"
 inspection = ["eframe/inspection"]
 
 [dev-dependencies]
-eframe = { version = "0.36", features = ["accesskit"] }
-egui_kittest = "0.36"
+egui_kittest = "0.38"
 
 [profile.release]
 strip = true
