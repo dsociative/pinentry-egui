@@ -12,7 +12,7 @@ readme = "README.md"
 exclude = ["CLAUDE.md"]
 
 [dependencies]
-eframe = { version = "0.37", default-features = false, features = ["clipboard", "default_fonts", "glow", "wayland", "x11"] }
+eframe = { version = "0.38", default-features = false, features = ["clipboard", "default_fonts", "glow", "wayland", "x11"] }
 secrecy = "0.10"
 zeroize = "1"
 
@@ -24,7 +24,7 @@ zeroize = "1"
 inspection = ["eframe/inspection"]
 
 [dev-dependencies]
-egui_kittest = "0.37"
+egui_kittest = "0.38"
 
 [profile.release]
 strip = true
