@@ -24,7 +24,6 @@ zeroize = "1"
 inspection = ["eframe/inspection"]
 
 [dev-dependencies]
-eframe = { version = "0.37", features = ["accesskit"] }
 egui_kittest = "0.37"
 
 [profile.release]
