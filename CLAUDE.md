@@ -30,7 +30,7 @@ Action commands show GUI:
 - **`secrecy::SecretString`** for password zeroing in memory
 - **Percent-encoding** for Assuan protocol: decode incoming `%XX`, encode outgoing `%`, CR, LF
 - UI function `pin_dialog_ui()` extracted from App for testability with `egui_kittest`
-- **`inspection` cargo feature (off by default)**: eframe's inspection port for UI automation via `egui_mcp`; active only with `EGUI_INSPECTION=1`. Never enable it in the production binary. egui_inspection 0.37 limitation: only the first dialog of a process is served
+- **`inspection` cargo feature (off by default)**: eframe's inspection port for UI automation via `egui_mcp`. With the feature compiled in, `EGUI_INSPECTION=1` or `true` binds to loopback; an explicit `host:port` overrides the bind address. Never enable it in the production binary. egui_inspection 0.37 limitation: only the first dialog of a process is served
 
 ## Testing
 
