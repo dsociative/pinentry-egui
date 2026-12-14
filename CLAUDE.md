@@ -24,13 +24,13 @@ Action commands show GUI:
 ### Key Design Decisions
 
 - **glow (OpenGL)** backend, not wgpu — wgpu fails without Vulkan support
-- **eframe 0.36 line**: `App::ui(&mut Ui, &mut Frame)` (no `update`), content wrapped in `egui::Frame::central_panel`; the default `run_and_return: true` reuses one event loop, so several dialogs in one Assuan session work
+- **eframe 0.37 line**: `App::ui(&mut Ui, &mut Frame)` (no `update`), content wrapped in `egui::Frame::central_panel`; the default `run_and_return: true` reuses one event loop, so several dialogs in one Assuan session work
 - **No TextEdit for the passphrase**: keystrokes append to a `zeroize::Zeroizing<String>` and only a bullet mask is drawn, so the plaintext never enters egui's retained widget state or undo history; caret and focus frame are painted manually (see `pin_dialog_ui`)
 - **`mpsc::channel`** to pass dialog result from eframe App back to protocol handler
 - **`secrecy::SecretString`** for password zeroing in memory
 - **Percent-encoding** for Assuan protocol: decode incoming `%XX`, encode outgoing `%`, CR, LF
 - UI function `pin_dialog_ui()` extracted from App for testability with `egui_kittest`
-- **`inspection` cargo feature (off by default)**: eframe's inspection port for UI automation via `egui_mcp`; active only with `EGUI_INSPECTION=1`. Never enable it in the production binary. egui_inspection 0.36 limitation: only the first dialog of a process is served
+- **`inspection` cargo feature (off by default)**: eframe's inspection port for UI automation via `egui_mcp`; active only with `EGUI_INSPECTION=1`. Never enable it in the production binary. egui_inspection 0.37 limitation: only the first dialog of a process is served
 
 ## Testing
 
@@ -39,7 +39,7 @@ an accessible widget: tests drive it with synthetic `egui::Event`s and assert
 on state; caret/focus indication is asserted via `harness.output().shapes`.
 
 ```bash
-cargo +stable test -- --nocapture   # egui 0.36 needs rustc 1.95+
+cargo +stable test -- --nocapture   # egui 0.37 needs rustc 1.95+
 ```
 
 Live UI automation: build with `--features inspection`, run with
@@ -49,7 +49,7 @@ Live UI automation: build with `--features inspection`, run with
 ## Build & Install
 
 ```bash
-cargo +stable install --path . --locked   # default toolchain here is an old nightly; egui 0.36 needs rustc 1.95+
+cargo +stable install --path . --locked   # default toolchain here is an old nightly; egui 0.37 needs rustc 1.95+
 # In ~/.gnupg/gpg-agent.conf:
 # pinentry-program ~/.cargo/bin/pinentry-egui
 gpgconf --kill gpg-agent
